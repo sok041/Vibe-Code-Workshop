@@ -1,0 +1,602 @@
+/* UCSDrive — Figma dev assets via localhost:3845 */
+
+:root {
+  --ucs-phone-w: 393px;
+  --ucs-phone-h: 852px;
+  --ucs-gray: #d9d9d9;
+  --ucs-text: #100b0b;
+  --ucs-muted: rgba(0, 0, 0, 0.33);
+}
+
+.ucs-page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.ucs-page__header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1rem;
+}
+
+.ucs-page__header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ucs-page__header p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.ucs-page__header code {
+  font-size: 0.8125rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.ucs-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 1rem 4rem;
+}
+
+.ucs-screen-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ucs-screen-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+}
+
+/* Phone shell — light theme */
+.ucs-phone {
+  position: relative;
+  width: var(--ucs-phone-w);
+  height: var(--ucs-phone-h);
+  background: #fff;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.ucs-phone__canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+
+/* Status bar */
+.ucs-status {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 42px;
+  padding: 6px 14px 0 37px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 20;
+  background: #fff;
+}
+
+.ucs-status__time {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ucs-text);
+  padding-top: 11px;
+}
+
+.ucs-status__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 11px;
+}
+
+.ucs-status__icons img {
+  display: block;
+}
+
+/* Bottom tab bar — inner layer positions (matches map / search results) */
+.ucs-nav {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 52px;
+  z-index: 15;
+}
+
+.ucs-nav__bg {
+  position: absolute;
+  left: 1px;
+  bottom: 0;
+  width: 393px;
+  height: 54px;
+  background: var(--ucs-gray);
+  border-radius: 5px;
+}
+
+.ucs-nav__icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ucs-nav__icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ucs-nav__icon--home {
+  left: 22px;
+  bottom: 11px;
+  width: 31px;
+  height: 31px;
+}
+
+.ucs-nav__icon--search {
+  left: calc(25% + 35.75px);
+  bottom: 7px;
+  width: 26px;
+  height: 26px;
+}
+
+.ucs-nav__icon--ticket {
+  left: calc(50% + 43.5px);
+  bottom: 8px;
+  width: 24px;
+  height: 24px;
+}
+
+.ucs-nav__icon--profile {
+  left: calc(75% + 50.25px);
+  bottom: 9px;
+  width: 24px;
+  height: 24px;
+}
+
+.ucs-nav__icon--profile > span {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.ucs-nav__icon--profile > span img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Alternate nav (search dropdown screen 159:3167) */
+.ucs-nav--alt .ucs-nav__bg {
+  left: 0;
+}
+
+.ucs-nav--alt .ucs-nav__icon--home {
+  left: 21px;
+}
+
+.ucs-nav--alt .ucs-nav__icon--search {
+  left: calc(25% + 34.75px);
+  bottom: 6px;
+}
+
+.ucs-nav--alt .ucs-nav__icon--ticket {
+  left: calc(50% + 42.5px);
+}
+
+.ucs-nav--alt .ucs-nav__icon--profile {
+  left: calc(75% + 49.25px);
+}
+
+.ucs-title-app {
+  position: absolute;
+  left: calc(25% + 29.75px);
+  top: 51px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 30px;
+  color: #000;
+}
+
+.ucs-search-field {
+  position: absolute;
+  left: 1px;
+  top: 96px;
+  width: 393px;
+  height: 45px;
+  background: var(--ucs-gray);
+  border-radius: 15px;
+}
+
+.ucs-search-placeholder {
+  position: absolute;
+  left: 20px;
+  top: 109px;
+  margin: 0;
+  font-size: 16px;
+  color: #000;
+  opacity: 0.27;
+}
+
+/* Search — autocomplete panel */
+.ucs-autocomplete {
+  position: absolute;
+  left: 0;
+  top: 138px;
+  width: 393px;
+  height: 211px;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+}
+
+.ucs-autocomplete p {
+  position: absolute;
+  left: 26px;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 400;
+  color: #000;
+}
+
+.ucs-autocomplete .spot-sr {
+  left: 24px;
+}
+
+.ucs-autocomplete .spot-b {
+  top: 158px;
+}
+
+.ucs-autocomplete .spot-a {
+  top: 205px;
+}
+
+.ucs-autocomplete .spot-sr {
+  left: 24px;
+  top: 252px;
+}
+
+.ucs-autocomplete .spot-v {
+  top: 299px;
+}
+
+/* Search results rows */
+.ucs-result-row {
+  position: absolute;
+  left: 20px;
+  width: 49px;
+  height: 49px;
+  background: var(--ucs-gray);
+}
+
+.ucs-result-row.ucs-result-row--s {
+  left: 19px;
+}
+
+.ucs-result-letter,
+.ucs-result-title,
+.ucs-result-sub {
+  position: absolute;
+  margin: 0;
+  color: #000;
+}
+
+.ucs-result-letter {
+  font-size: 25px;
+}
+
+.ucs-result-title {
+  font-size: 20px;
+}
+
+.ucs-result-sub {
+  font-size: 15px;
+  opacity: 0.33;
+}
+
+.ucs-click-more {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  z-index: 2;
+}
+
+.ucs-click-more img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ucs-click-more span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 9px;
+  width: 27px;
+  font-size: 7px;
+  text-align: center;
+  line-height: 1.15;
+  color: #000;
+}
+
+/* Main map */
+.ucs-map-shell {
+  position: absolute;
+  left: 0;
+  top: 158px;
+  width: 393px;
+  height: 645px;
+  overflow: hidden;
+}
+
+.ucs-map-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 718px;
+  height: 645px;
+  -webkit-mask-image: var(--ucs-map-mask-svg);
+  mask-image: var(--ucs-map-mask-svg);
+  -webkit-mask-size: 393px 644px;
+  mask-size: 393px 644px;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ucs-map-mask img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ucs-search-field--map {
+  left: 0;
+  top: 93px;
+}
+
+.ucs-search-placeholder--map {
+  left: 19px;
+  top: 106px;
+}
+
+.ucs-chip {
+  position: absolute;
+  height: 29px;
+  background: var(--ucs-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+.ucs-chip p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  color: #000;
+  white-space: nowrap;
+}
+
+/* Map feature — Hopkins floor */
+.ucs-mf-title {
+  position: absolute;
+  left: calc(25% + 30.75px);
+  top: 57px;
+  margin: 0;
+  font-size: 35px;
+  font-weight: 400;
+  color: #000;
+}
+
+.ucs-mf-sub {
+  position: absolute;
+  left: 79px;
+  top: 114px;
+  margin: 0;
+  font-size: 16px;
+  color: #000;
+}
+
+.ucs-mf-pay {
+  position: absolute;
+  left: calc(25% + 34.75px);
+  top: 809px;
+  width: 122px;
+  height: 23px;
+  background: var(--ucs-gray);
+}
+
+.ucs-mf-pay-label {
+  position: absolute;
+  left: calc(25% + 38.75px);
+  top: 808px;
+  font-size: 20px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.ucs-slot-line {
+  position: absolute;
+  height: 0;
+}
+
+.ucs-slot-line img {
+  display: block;
+  width: 100%;
+}
+
+.ucs-slot-badge {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--ucs-gray);
+}
+
+.ucs-slot-badge span {
+  position: absolute;
+  font-size: 15px;
+  color: #000;
+}
+
+.ucs-decor-bar {
+  position: absolute;
+  background: var(--ucs-gray);
+}
+
+/* Permit */
+.ucs-permit-avatar {
+  position: absolute;
+  left: 18px;
+  top: 67px;
+  width: 100px;
+  height: 100px;
+}
+
+.ucs-permit-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ucs-permit-name {
+  position: absolute;
+  left: calc(25% + 37.75px);
+  top: 80px;
+  margin: 0;
+  font-size: 25px;
+  color: #000;
+}
+
+.ucs-permit-type {
+  position: absolute;
+  left: calc(25% + 37.75px);
+  top: 117px;
+  margin: 0;
+  font-size: 17px;
+  color: #000;
+}
+
+.ucs-permit-section-title {
+  position: absolute;
+  left: 18px;
+  margin: 0;
+  font-size: 17px;
+  color: #000;
+}
+
+.ucs-rule-line {
+  position: absolute;
+  left: 0;
+  width: 393px;
+  height: 0;
+}
+
+.ucs-rule-line img {
+  width: 100%;
+  display: block;
+}
+
+/* Buy permits */
+.ucs-buy-head {
+  position: absolute;
+  left: calc(25% + 21.75px);
+  top: 53px;
+  margin: 0;
+  font-size: 35px;
+  color: #000;
+}
+
+.ucs-buy-sub {
+  position: absolute;
+  left: 32px;
+  top: 127px;
+  margin: 0;
+  font-size: 25px;
+  color: #000;
+}
+
+.ucs-timer-box {
+  position: absolute;
+  left: 28px;
+  top: 174px;
+  width: 338px;
+  height: 92px;
+  background: var(--ucs-gray);
+}
+
+.ucs-timer-display {
+  position: absolute;
+  left: calc(25% + 30.75px);
+  top: 210px;
+  margin: 0;
+  font-size: 25px;
+  color: #000;
+}
+
+.ucs-field-label {
+  position: absolute;
+  left: 28px;
+  margin: 0;
+  font-size: 15px;
+  color: #000;
+}
+
+.ucs-field-input {
+  position: absolute;
+  left: 28px;
+  width: 328px;
+  height: 25px;
+  background: var(--ucs-gray);
+}
+
+.ucs-pay-bar {
+  position: absolute;
+  left: 24px;
+  top: 703px;
+  width: 344px;
+  height: 63px;
+  background: var(--ucs-gray);
+}
+
+.ucs-pay-label {
+  position: absolute;
+  left: calc(25% + 41.75px);
+  top: 720px;
+  margin: 0;
+  font-size: 25px;
+  color: #000;
+}

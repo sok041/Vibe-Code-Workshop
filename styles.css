@@ -1,0 +1,325 @@
+:root {
+  --bg: #182b49;
+  --cream: #f6f0e7;
+  --phone-w: 393px;
+  --phone-h: 852px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.page-header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.hint code {
+  font-size: 0.8125rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 1rem 4rem;
+}
+
+.screen-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.screen-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+}
+
+/* Phone shell */
+.phone {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  background: var(--bg);
+  border-radius: 40px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 24px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: relative;
+}
+
+.phone__canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+
+/* Status bar */
+.status-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 47px;
+  padding: 6px 14px 0 37px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.status-bar__time {
+  font-family:
+    "SF Pro Display",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+  padding-top: 11px;
+}
+
+.status-bar__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 11px;
+}
+
+.status-bar__icon {
+  display: block;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Bottom glow / line — flows 5–8 */
+.mask-line--common {
+  position: absolute;
+  left: calc(50% - 1.32px);
+  top: 510.17px;
+  width: 2.63px;
+  height: 0.83px;
+  -webkit-mask-image: var(--mask-url);
+  mask-image: var(--mask-url);
+  -webkit-mask-size: 263px 308px;
+  mask-size: 263px 308px;
+  -webkit-mask-position: -130.185px -307.17px;
+  mask-position: -130.185px -307.17px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.mask-line__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Flow 4 large reveal */
+.mask-glow--flow4 {
+  position: absolute;
+  left: 65px;
+  top: 428px;
+  width: 263px;
+  height: 83px;
+  -webkit-mask-image: var(--mask-url);
+  mask-image: var(--mask-url);
+  -webkit-mask-size: 263px 308px;
+  mask-size: 263px 308px;
+  -webkit-mask-position: 0 -225px;
+  mask-position: 0 -225px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.mask-glow__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.logo-mask__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Logo blocks */
+.logo-block {
+  position: absolute;
+}
+
+.logo-mask {
+  position: absolute;
+  -webkit-mask-image: var(--mask-url);
+  mask-image: var(--mask-url);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Flow 4 */
+.logo-block--flow4 {
+  left: calc(25% + 72.75px);
+  top: 511px;
+}
+
+.logo-block--flow4 .logo-mask {
+  left: 12.79px;
+  top: 4.93px;
+  width: 24.531px;
+  height: 40.023px;
+  -webkit-mask-size: 263px 308px;
+  mask-size: 263px 308px;
+  -webkit-mask-position: -118.793px -312.929px;
+  mask-position: -118.793px -312.929px;
+}
+
+/* Flow 5 */
+.logo-block--flow5 {
+  left: calc(25% + 63.75px);
+  top: 269px;
+}
+
+.logo-mask--flow5 {
+  left: 17.65px;
+  top: 6.8px;
+  width: 33.852px;
+  height: 55.232px;
+  -webkit-mask-size: 263px 308px;
+  mask-size: 263px 308px;
+  -webkit-mask-position: -114.655px -72.802px;
+  mask-position: -114.655px -72.802px;
+}
+
+/* Flow 6 */
+.logo-block--flow6 {
+  left: calc(25% + 68.75px);
+  top: 399px;
+}
+
+.logo-mask--flow6 {
+  left: 14.65px;
+  top: 5.65px;
+  width: 28.097px;
+  height: 45.843px;
+  -webkit-mask-size: 263px 308px;
+  mask-size: 263px 308px;
+  -webkit-mask-position: -116.654px -201.646px;
+  mask-position: -116.654px -201.646px;
+}
+
+/* Flow 7 & 8 logo alignment (shared with Figma node positions) */
+.logo-block--flow7,
+.logo-block--flow8 {
+  left: 65px;
+  top: 399px;
+}
+
+.logo-mask--flow7,
+.logo-mask--flow8 {
+  left: 14.65px;
+  top: 5.65px;
+  width: 28.097px;
+  height: 45.843px;
+  -webkit-mask-size: 263px 308px;
+  mask-size: 263px 308px;
+  -webkit-mask-position: -14.654px -201.646px;
+  mask-position: -14.654px -201.646px;
+}
+
+/* Wordmark — Refrigerator Deluxe → Bebas Neue */
+.wordmark {
+  position: absolute;
+  left: calc(25% + 42.75px);
+  top: 408px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 5;
+}
+
+.wordmark__clip {
+  height: 39px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wordmark__clip--full {
+  width: 182px;
+}
+
+.wordmark--flow7 .wordmark__clip {
+  width: 1px;
+}
+
+.wordmark__text {
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  white-space: nowrap;
+  transform: translateZ(0);
+}
+
+/* Flow 7: text offset inside 1px clip (mid animation) */
+.wordmark--flow7 .wordmark__text {
+  position: relative;
+  left: -176px;
+}
+
+.mask-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
